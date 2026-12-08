@@ -67,4 +67,20 @@ An interactive Python GUI simulator built with **Tkinter** and styled with a pro
 ## Installation & Running Locally
 1. Ensure **Python 3.8+** is installed on your machine.
 
+## Lessons Learned
+- **Queues vs. Stacks in Visual Action:** Visually watching BFS (`collections.deque` with `.popleft()`) expand outward in even ripples compared to DFS (`list` with `.pop()`) diving down single corridors until hitting dead ends made the difference between FIFO and LIFO data structures much easier to grasp than just reading pseudocode.
+- **Exploration vs. Exploitation in Q-Learning:** I learned why a Reinforcement Learning agent can get stuck in loops or hit walls when trained on too few episodes. if the `+100` goal reward hasn't propagated all the way back to the start square yet, the agent follows incomplete Q-values. Increasing episodes and resetting exploration (`epsilon`) allows those rewards to spread across the whole grid.
+- **Non-Blocking GUI Animation Loops:** In a graphical interface, using a standard `while` loop freezes the window which I first found very annoying. I learned how to use Tkinter's event loop and `.after()` callbacks to schedule smooth, frame-by-frame animations (both for step-by-step pathfinding and the expanding pixel wall animation) while keeping buttons responsive.
+
+## Opportunities
+- **Add A* (A-Star) Search:** Implementing A* using a Priority Queue (`heapq`) and Manhattan distance heuristic would add a great third classical benchmark to compare against BFS and Q-Learning.
+- **Weighted Terrain Blocks:** Adding Minecraft-inspired terrain like "Soul Sand" or "Water" tiles that cost extra movement points (e.g., `-5` instead of `-1`) would show how Q-Learning adapts to avoid slow paths while standard BFS treats every tile equally. (Basically unique tiles that would slowdown movement and show how Q-Learning can avoid those)
+- **Guaranteed-Solvable Maze Generation:** Adding a Recursive Backtracking maze generator so random mazes are structured corridors with a guaranteed valid path rather than purely random wall placement.
+- **Live Episode Training Visualizer:** Adding a toggle to watch the Q-Learning agent explore in real time during early episodes so users can see it transition from random wandering to optimal pathfinding.
+
+## Wins
+- **Connecting Course Data Structures to Machine Learning:** Successfully combined core course concepts—2D multidimensional lists, Queues, Stacks, Sets, and Dictionaries—with a working Q-Learning AI agent in a single interactive app.
+- **Procedural Pixel-Art Styling Without External Assets:** Built custom Minecraft-style mossy stone brick textures, hanging pixel vines, and smooth center-outward wall-growth animations purely in Python's standard library (`tkinter`), meaning anyone can run the project immediately with zero `pip install` dependencies.
+- **Interactive Efficiency Comparison:** Created a live comparison table and Q-value heatmap with policy arrows that visually explain *why* one algorithm outperforms another on the exact same maze.
+
 Enjoy the game!
